@@ -3,7 +3,7 @@
 Predicts a student's math score from gender, ethnicity, parental education,
 lunch type, test preparation course, and reading and writing scores.
 
-**Live app:** <your Streamlit URL>
+**Live app:** https://student-ml-project-5kanunckredpltlcfcvd7v.streamlit.app/
 
 ## Project structure
 - `notebook/` - EDA notebook and dataset
