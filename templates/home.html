@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><title>Predict Math Score</title></head>
+<body>
+  <h1>Student Exam Performance Prediction</h1>
+  <form action="{{ url_for('predict_datapoint') }}" method="post">
+    <p>Gender
+      <select name="gender" required>
+        <option value="" disabled selected>Select</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+    </p>
+    <p>Race / Ethnicity
+      <select name="race_ethnicity" required>
+        <option value="" disabled selected>Select</option>
+        <option>group A</option><option>group B</option><option>group C</option>
+        <option>group D</option><option>group E</option>
+      </select>
+    </p>
+    <p>Parental level of education
+      <select name="parental_level_of_education" required>
+        <option value="" disabled selected>Select</option>
+        <option>associate's degree</option><option>bachelor's degree</option>
+        <option>high school</option><option>master's degree</option>
+        <option>some college</option><option>some high school</option>
+      </select>
+    </p>
+    <p>Lunch type
+      <select name="lunch" required>
+        <option value="" disabled selected>Select</option>
+        <option>free/reduced</option><option>standard</option>
+      </select>
+    </p>
+    <p>Test preparation course
+      <select name="test_preparation_course" required>
+        <option value="" disabled selected>Select</option>
+        <option>none</option><option>completed</option>
+      </select>
+    </p>
+    <p>Reading score (0-100)
+      <input type="number" name="reading_score" min="0" max="100" required>
+    </p>
+    <p>Writing score (0-100)
+      <input type="number" name="writing_score" min="0" max="100" required>
+    </p>
+    <p><input type="submit" value="Predict your Maths Score"></p>
+  </form>
+  {% if results is not none %}
+  <h2>The prediction is {{ results }}</h2>
+  {% endif %}
+</body>
+</html>
